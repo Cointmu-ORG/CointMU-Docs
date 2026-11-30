@@ -1,6 +1,6 @@
 # Hall of Fame
 
-This page credits the maintainers who build CointMU and the testers who find and report its bugs and security issues.
+This page credits the maintainers who build CointMU, the testers who find and report its bugs and security issues, and the contributors who send fixes.
 
 ## Maintainers
 
@@ -32,6 +32,29 @@ Adding an entry to Testers and Bug Hunters:
    - Fixed in: the release with the fix, linked to its changelog entry or
      GitHub release. For the docs site, the date the fix went live.
 4. When you add the first row, remove the "No one listed yet" info box above.
+-->
+
+## Contributors
+
+A contribution is credited here only after it has been released, and only with the contributor's consent.
+
+| Name          | GitHub                                                       | Contribution                                                                                                                          | Product | Fixed in        |
+| ------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- | ------- | --------------- |
+| abhicodes-007 | [github.com/abhicodes-007](https://github.com/abhicodes-007) | `cmu deploy` ran deploy scripts in text order, so `10_` ran before `2_` ([#294](https://github.com/Cointmu-ORG/CointMU-CLI/pull/294)) | CLI     | Pending release |
+
+<!--
+Adding an entry to Contributors:
+1. Credit a contribution only after it has been released. Never list a pull
+   request that is still open, or merged but not yet in a release.
+2. Credit it only with the contributor's consent. Ask first, and use the name
+   and GitHub account they give you. If they want no credit, add no row.
+3. Add one row per contribution:
+   - Name: the name the contributor chose.
+   - GitHub: a link to their profile.
+   - Contribution: one short line, linked to the pull request.
+   - Product: CLI, Desktop app, Browser extension, Muvo or Docs.
+   - Fixed in: the release that shipped it, linked to its changelog entry or
+     GitHub release. For the docs site, the date it went live.
 -->
 
 ## How to Report
