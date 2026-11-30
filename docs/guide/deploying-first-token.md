@@ -103,7 +103,7 @@ The script reads `CMU_RPC_URL` and `PRIVATE_KEY` from environment variables. The
 
 ## 5. Point the Project at the Server
 
-`cmu deploy` and `cmu mine` choose their network in different places, so both need to point at the server. See [Which Network a Command Uses](/docs/cli/network#which-network-a-command-uses).
+`cmu deploy` reads its network from `cmu.config`, while `cmu wallet` reads the session's network, so both need to point at the server. Without a `cmu.config`, skip the config edit below and deploy with `cmu deploy -g` once the session points at the server. See [Which Network a Command Uses](/docs/cli/network#which-network-a-command-uses).
 
 In `cmu.config.ts`, give the scaffolded `mainnet` entry the server's URL — it ships with an empty `url` — and make it the default:
 
@@ -132,7 +132,7 @@ cmu network use cointmu
 
 `cmu wallet save` prompts for the private key and a new password; `cmu wallet use` makes it the key `cmu deploy` signs with. See [cmu wallet](/docs/cli/wallet).
 
-`--symbol CMU` makes `cmu wallet balance`, `cmu wallet transfer` and `cmu mine` show amounts on this network in `CMU` instead of `ETH`. Since 1.7.0; see [Coin Symbol](/docs/cli/network#coin-symbol).
+`--symbol CMU` makes `cmu wallet balance` and `cmu wallet transfer` show amounts on this network in `CMU` instead of `ETH`. Since 1.7.0; see [Coin Symbol](/docs/cli/network#coin-symbol).
 
 ## 6. Start the Miner
 
@@ -145,15 +145,6 @@ geth attach ./data/geth.ipc
 ```js
 miner.start(1);
 ```
-
-Or use the `cmu` CLI, which mines to the session wallet on the session's network:
-
-```bash
-cmu mine status
-cmu mine start
-```
-
-`cmu mine start` moves the node's mining rewards to your wallet for everyone mining on it. Check `cmu mine status` first on a shared server. See [cmu mine](/docs/cli/mine).
 
 If no miner is running, the deployment transaction remains pending and the contract will never be mined into a block.
 

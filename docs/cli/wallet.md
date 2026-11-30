@@ -760,7 +760,7 @@ Exit `2` is kept separate from `1` so a script cannot mistake an unconfirmed tra
 
 ```bash
 warning: transaction 0x3ab892210083d062ec6fd4060e491081aaa9fdd9d453e2fcb8db21022ca85217 was sent but is not in a block after 120s.
-hint: blocks only appear while this node mines - `cmu mine status` shows whether it does and where its rewards go. `cmu mine start` would move the node's etherbase to your wallet for everyone. Either way, check `cmu wallet balance` before sending again.
+hint: this node is not mining, so no new block will confirm the transfer until its operator starts mining - check `cmu wallet balance` before sending again.
 ```
 
 The hint depends on what the node reports for `eth_mining`, asked with a 3-second limit:
@@ -768,8 +768,8 @@ The hint depends on what the node reports for `eth_mining`, asked with a 3-secon
 | Node                               | Hint                                                                                                                                                                                                                                  |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | No `eth_mining` — the local DevNet | `` the local DevNet puts each transaction in a block at once, so a missing confirmation means the node stopped or dropped it - check it is still running (`cmu node start`), then check `cmu wallet balance` before sending again. `` |
-| Mining                             | `` this node is mining, but the first block after a start can take minutes while ethash builds its DAG - wait a little (`cmu mine status` shows progress), then check `cmu wallet balance` before sending again. ``                   |
-| Not mining                         | The `blocks only appear while this node mines` hint above.                                                                                                                                                                            |
+| Mining                             | `` this node is mining, but the first block after a start can take minutes while ethash builds its DAG - wait a little, then check `cmu wallet balance` before sending again. ``                   |
+| Not mining                         | The `this node is not mining` hint above.                                                                                                                                                                                             |
 | No answer                          | `` the node did not answer a follow-up check - make sure it is still reachable, then check `cmu wallet balance` before sending again. ``                                                                                              |
 
 When the confirmation could not be checked at all, rather than timing out, the warning reads `transaction 0x... was sent, but its confirmation could not be checked (...)`. Exit code `2` and the hint are the same.
@@ -815,7 +815,7 @@ Since 1.7.4 there are two session files, in the same format:
 
 Every command reads the **session file in effect**: the current folder's `.cmu-session` if it exists, otherwise `~/.cmu-session`. The active wallet and the active network always come from that one file. Run from the home folder itself, the two are the same file, and messages call it `~/.cmu-session`. Messages name the file as `~/.cmu-session` or `./.cmu-session`, and `cmu wallet info` shows it as `Session file`. On Windows, `~` is `%USERPROFILE%` *(source-only)*.
 
-The session file in effect is required by `cmu wallet balance`, `cmu wallet info`, `cmu wallet transfer`, `cmu mine`, and by `cmu network use`, `cmu network info` and `cmu network ping` without a name. All of them except `transfer` read only the plaintext `address` and `activeNetwork`, and never ask for the password. With neither file present they fail with `no active session.`
+The session file in effect is required by `cmu wallet balance`, `cmu wallet info`, `cmu wallet transfer`, and by `cmu network use`, `cmu network info` and `cmu network ping` without a name. All of them except `transfer` read only the plaintext `address` and `activeNetwork`, and never ask for the password. With neither file present they fail with `no active session.`
 
 ::: warning UPGRADING FROM 1.7.3 OR OLDER
 Up to 1.7.3, cmu read only the `.cmu-session` of the current folder, so a `~/.cmu-session` was used only when cmu ran in the home folder. If you ever ran `cmu wallet use` (or `cmu wallet login` before 1.6.0) in your home folder, that file becomes the global session after the upgrade, without a prompt: every folder without its own `.cmu-session` uses its wallet and network, and `cmu deploy` and `cmu console` there offer its key to the project's code once you type its password.

@@ -113,7 +113,7 @@ npm install solady
 
 | Package  | Supported Version | Notes                                                        |
 | -------- | ----------------- | ------------------------------------------------------------ |
-| `ethers` | `^6.x`            | Used internally by `cmu deploy`, `cmu node`, and `cmu mine`. |
+| `ethers` | `^6.x`            | Used internally by `cmu deploy` and `cmu node`. |
 
 ```bash
 npm install ethers

@@ -29,6 +29,7 @@ cmu deploy [options]
 | `-c, --config`         | Show the resolved deploy configuration and exit without deploying.       |
 | `-p, --ping`           | Ping the configured RPC endpoint and exit.                               |
 | `-n, --network <name>` | Target network: from `cmu.config` when the project has one, else a saved network. |
+| `-g, --global`         | The network selected with `cmu network use`, signing with the `cmu wallet use` wallet. Cannot be combined with `-n`. |
 | `-y, --yes`            | Skip the confirmation prompt before executing project code.              |
 
 `-v, --verbose` is available globally; see [Global Options](/docs/cli/overview#global-options).
@@ -100,6 +101,8 @@ The key is resolved from the first source that has one:
 | 3        | Encrypted session file in effect    | Prompts once for the session password, then caches in memory. |
 
 The session file in effect is the project's `.cmu-session`, or `~/.cmu-session` when the project has none; see [Session File](/docs/cli/wallet#session-file). Since 1.7.4, a project without its own `.cmu-session` is therefore offered the key of `~/.cmu-session` once you type its password. Before, it had no session key at all.
+
+With `-g`, only source 3 is used: `wallet.privateKey` and `PRIVATE_KEY` are ignored, and a set `PRIVATE_KEY` prints `warning: PRIVATE_KEY is set (environment or .env) - -g ignores it and signs with the session wallet.` The key is always the wallet chosen with `cmu wallet use`.
 
 A config that sets `wallet.privateKey` to a literal key therefore wins over `PRIVATE_KEY`. The scaffolded config sets it to `process.env.PRIVATE_KEY`, so there the two are the same key. Without a `cmu.config.ts/js`, `PRIVATE_KEY` comes first.
 

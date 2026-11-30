@@ -55,7 +55,7 @@ All values are validated against their respective allowed values before project 
 
 ### Network Config
 
-A project on the global config has no `cmu.config` of its own: `cmu deploy -n <name>`, `cmu console` and `cmu explorer` use the networks saved with [`cmu network save`](/docs/cli/network#cmu-network-save), and without `-n` the local devnet. A project with its own config reads only that file; see [Global Networks and the Project Config](/docs/cli/network#global-networks-and-the-project-config).
+A project on the global config has no `cmu.config` of its own: `cmu deploy -n <name>`, `cmu console` and `cmu explorer` use the networks saved with [`cmu network save`](/docs/cli/network#cmu-network-save), and without `-n` the local devnet. Pick the network and wallet once with `cmu network use` and `cmu wallet use`, then pass `-g` to use them: `cmu deploy -g`. A project with its own config reads only that file; see [Global Networks and the Project Config](/docs/cli/network#global-networks-and-the-project-config).
 
 Without a terminal — a script, a CI job — the question is not asked and the global default is used. Pass `--local-config` to get a project config there:
 

@@ -118,7 +118,6 @@ export default defineConfig({
           { text: "cmu explorer", link: "/docs/cli/explorer" },
           { text: "cmu audit", link: "/docs/cli/audit" },
           { text: "cmu test", link: "/docs/cli/test" },
-          { text: "cmu mine", link: "/docs/cli/mine" },
           { text: "cmu wallet", link: "/docs/cli/wallet" },
           { text: "cmu network", link: "/docs/cli/network" },
           { text: "cmu node", link: "/docs/cli/node" },
