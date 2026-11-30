@@ -40,7 +40,7 @@ A contribution is credited here only after it has been released, and only with t
 
 | Name          | GitHub                                                       | Contribution                                                                                                                          | Product | Fixed in        |
 | ------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- | ------- | --------------- |
-| abhicodes-007 | [github.com/abhicodes-007](https://github.com/abhicodes-007) | `cmu deploy` ran deploy scripts in text order, so `10_` ran before `2_` ([#294](https://github.com/Cointmu-ORG/CointMU-CLI/pull/294)) | CLI     | Pending release |
+| Abhishek Deepak | [github.com/abhicodes-007](https://github.com/abhicodes-007) | `cmu deploy` ran deploy scripts in text order, so `10_` ran before `2_` ([#294](https://github.com/Cointmu-ORG/CointMU-CLI/pull/294)) | CLI     | Pending release |
 
 <!--
 Adding an entry to Contributors:
