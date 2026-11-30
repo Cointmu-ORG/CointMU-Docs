@@ -11,14 +11,11 @@ This page credits the maintainers who build CointMU and the testers who find and
 
 ## Testers and Bug Hunters
 
-::: info No one listed yet
-No testers or bug hunters are listed yet. To be listed, report a bug or a security issue as described in [How to Report](#how-to-report), within the [Scope and Rules](#scope-and-rules) below.
-:::
-
 A finding is credited here only after its fix has been released, and only with the reporter's consent.
 
-| Name | GitHub | Finding | Product | Fixed in |
-| ---- | ------ | ------- | ------- | -------- |
+| Name       | GitHub                                                 | Finding                                                                                                                                                          | Product     | Fixed in                                                                |
+| ---------- | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- | ----------------------------------------------------------------------- |
+| Latfiansya | [github.com/Latfiansya](https://github.com/Latfiansya) | The in-app updater failed on unsigned macOS builds and could replace a working local arm64 build ([#164](https://github.com/Cointmu-ORG/CointMU-App/issues/164)) | Desktop app | [1.9.4](https://github.com/Cointmu-ORG/CointMU-App/releases/tag/v1.9.4) |
 
 <!--
 Adding an entry to Testers and Bug Hunters:
