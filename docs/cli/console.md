@@ -21,6 +21,7 @@ cmu console [options]
 | Flag                   | Description                                                              |
 | ---------------------- | ------------------------------------------------------------------------ |
 | `-n, --network <name>` | Network to connect to: from `cmu.config` when the project has one, else a saved network. |
+| `-g, --global`         | The network selected with `cmu network use`; the signer is the `cmu wallet use` wallet. Cannot be combined with `-n`. |
 | `--no-signer`          | Start read-only: skip signer resolution and the session password prompt. |
 | `-y, --yes`            | Skip the confirmation prompt before executing project code.              |
 
@@ -34,12 +35,12 @@ The console resolves its network the same way [`cmu deploy`](/docs/cli/deploy) d
 | ----------------------------------- | ------------------------------------------------------------- |
 | `defaultNetwork` in `cmu.config.ts` | `cmu console`, `cmu explorer`, `cmu deploy`                   |
 | `-n, --network <name>`              | Overrides `defaultNetwork`; names a saved network without a config |
-| `cmu network use <name>`            | **Not** consulted by `cmu console`                            |
+| `cmu network use <name>`            | Used only with `-g`                                           |
 
 The banner shows the `chainId` configured in `cmu.config` when the network sets one. Otherwise — a saved network, which stores none, or a `cmu.config` network without `chainId` — it shows the chain ID the node reported when it was pinged.
 
 ::: info
-`cmu network use` sets the active network for [`cmu network`](/docs/cli/network), [`cmu node`](/docs/cli/node), [`cmu mine`](/docs/cli/mine), and [`cmu wallet`](/docs/cli/wallet). It has no effect on the console. If the console opens on a different network than you expected, check `defaultNetwork` in `cmu.config.ts`.
+`cmu network use` sets the active network for [`cmu network`](/docs/cli/network), [`cmu node`](/docs/cli/node), and [`cmu wallet`](/docs/cli/wallet). The console uses it only with `-g`. If the console opens on a different network than you expected, check `defaultNetwork` in `cmu.config.ts`.
 :::
 
 Requesting a network that the config does not define fails before anything connects:

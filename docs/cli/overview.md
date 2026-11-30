@@ -16,7 +16,6 @@
 | `cmu wallet`   | Save and switch encrypted wallets, check balances and send coins.     |
 | `cmu network`  | Save, list, switch, and ping the RPC networks available to the CLI.   |
 | `cmu node`     | Test RPC connectivity or start a local development network.           |
-| `cmu mine`     | Start, stop and watch block mining on the active network's node.      |
 | `cmu version`  | Print CLI, runtime, and dependency versions.                          |
 | `cmu update`   | Upgrade the CLI to the latest release from the npm registry.          |
 
@@ -68,7 +67,7 @@ Labels such as `error:`, `warning:` and `hint:` are colored only when color is w
 | The stream is a terminal               | On    |
 | Otherwise (pipe or file)               | Off   |
 
-Only color codes are removed; prompts and the `cmu mine start --watch` status line still redraw. In 1.7.1 and older, color codes were written to pipes and files as well.
+Only color codes are removed; prompts still redraw. In 1.7.1 and older, color codes were written to pipes and files as well.
 
 ## Runtime Requirements
 
@@ -119,7 +118,6 @@ Use the linked pages for full command-specific behavior, options, and validation
 - [cmu explorer](/docs/cli/explorer)
 - [cmu audit](/docs/cli/audit)
 - [cmu test](/docs/cli/test)
-- [cmu mine](/docs/cli/mine)
 - [cmu wallet](/docs/cli/wallet)
 - [cmu network](/docs/cli/network)
 - [cmu node](/docs/cli/node)

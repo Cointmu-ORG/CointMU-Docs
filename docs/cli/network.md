@@ -32,13 +32,13 @@ There are two independent ways a command picks its network. The saved networks m
 | Command                                                        | Network comes from                                          | `-n` names                      |
 | -------------------------------------------------------------- | ----------------------------------------------------------- | ------------------------------- |
 | `cmu wallet balance`, `cmu wallet info`, `cmu wallet transfer` | The session's `activeNetwork`                               | —                               |
-| `cmu mine start`, `cmu mine stop`, `cmu mine status`           | The session's `activeNetwork`                               | —                               |
 | `cmu network info`, `cmu network ping`                         | The session's `activeNetwork`, or the name passed to `ping` | —                               |
 | `cmu node connect`                                             | `-n`, else the session's `activeNetwork`, else `local`      | A saved network                 |
 | `cmu deploy`, `cmu console`, `cmu explorer` with a `cmu.config` | `-n`, else `defaultNetwork` in `cmu.config.ts/js`          | A network in `cmu.config.ts/js` |
 | `cmu deploy`, `cmu console`, `cmu explorer` without one        | `-n`, else the local devnet                                 | A saved network                 |
+| `cmu deploy -g`, `cmu console -g`, `cmu explorer -g`           | The session's `activeNetwork`, with or without a config     | — (`-g` refuses `-n`)           |
 
-`cmu network use` therefore has no effect on `cmu deploy`, `cmu console` or `cmu explorer`, and `defaultNetwork` has no effect on `cmu wallet` or `cmu mine`. The [coin symbol](#coin-symbol) that amounts are labelled with comes from the same place as the network. To deploy to a server and mine on it, point both at it: pass `-n` (or set `defaultNetwork` in the project's config), and run `cmu network use <name>`.
+`cmu network use` therefore has no effect on `cmu deploy`, `cmu console` or `cmu explorer` unless `-g` is passed, and `defaultNetwork` has no effect on `cmu wallet`. The [coin symbol](#coin-symbol) that amounts are labelled with comes from the same place as the network. To deploy to the network the session points at, run `cmu deploy -g`.
 
 ### Global Networks and the Project Config
 
@@ -60,7 +60,27 @@ hint: list saved networks with `cmu network list`, save it with `cmu network sav
 
 A saved network stores no chain ID. `cmu deploy` reads it from the node before running any deploy script and passes it on as `CMU_CHAIN_ID`; if the node cannot be reached, the deploy stops there. `cmu deploy --config` does not contact the node and shows the chain ID as `not configured (read from the node when deploying)`.
 
-Without `-n` and without a config, `cmu deploy`, `cmu console` and `cmu explorer` target `http://127.0.0.1:8585` (chain ID `1912`) directly, never the session's active network: deploying anywhere else always takes an explicit `-n`. `-n local` does the same. Neither reads the saved `local` entry, so re-saving `local` with another URL does not move them.
+### Deploying to the Session's Network (`-g`)
+
+`-g, --global` on `cmu deploy`, `cmu console` and `cmu explorer` uses the network selected with `cmu network use`, from `~/.cmu-networks.json`, and skips any `cmu.config` network. `cmu deploy -g` and `cmu console -g` sign only with the wallet selected with `cmu wallet use`; `PRIVATE_KEY` and `wallet.privateKey` are ignored. It is the one way to deploy to the session's network: plain `cmu deploy` never does.
+
+```bash
+cmu network use cointmu
+cmu wallet use deployer
+cmu deploy -g
+```
+
+With no network selected, it stops before the trust prompt:
+
+```bash
+error: deploy failed
+-g needs an active network, but none is selected.
+hint: select one with `cmu network use <name>`, or use -n <name>.
+```
+
+`-g` and `-n` together are refused: `error: option '-g, --global' cannot be used with option '-n, --network <name>'`.
+
+Without `-n` and without a config, `cmu deploy`, `cmu console` and `cmu explorer` target `http://127.0.0.1:8585` (chain ID `1912`) directly, never the session's active network: deploying anywhere else always takes an explicit `-n` or `-g`. `-n local` does the same. Neither reads the saved `local` entry, so re-saving `local` with another URL does not move them.
 
 ---
 
@@ -127,7 +147,7 @@ Saved network 'local' (http://127.0.0.1:8585, symbol CMU kept)
 
 ### Coin Symbol
 
-Since 1.7.0, each saved network can carry a coin symbol. [`cmu wallet balance`](/docs/cli/wallet#cmu-wallet-balance), [`cmu wallet transfer`](/docs/cli/wallet#cmu-wallet-transfer), [`cmu mine status`](/docs/cli/mine#cmu-mine-status), the [`cmu mine start --watch`](/docs/cli/mine#watching-progress) status line and [`cmu network info`](#cmu-network-info) label amounts with the symbol of the session's active network. Before 1.7.0 every amount said `ETH`.
+Since 1.7.0, each saved network can carry a coin symbol. [`cmu wallet balance`](/docs/cli/wallet#cmu-wallet-balance), [`cmu wallet transfer`](/docs/cli/wallet#cmu-wallet-transfer) and [`cmu network info`](#cmu-network-info) label amounts with the symbol of the session's active network. Before 1.7.0 every amount said `ETH`.
 
 ```bash
 cmu network save http://127.0.0.1:8585 --name kampus --symbol tCMU
@@ -290,7 +310,7 @@ A `.cmu-session` in another folder is **not** checked, since cmu keeps no list o
 | Command in the other folder                         | Message                                       |
 | --------------------------------------------------- | --------------------------------------------- |
 | `cmu network info`, `cmu network ping`              | `active network '<name>' is no longer saved.` |
-| `cmu wallet info`, `cmu wallet balance`, `cmu mine` | `network '<name>' is not saved.`              |
+| `cmu wallet info`, `cmu wallet balance`             | `network '<name>' is not saved.`              |
 
 ::: info
 In 1.7.1 and older, `cmu network delete local` succeeded in a directory without a session, leaving every fallback to `local` pointing at nothing. If `local` is missing from `~/.cmu-networks.json` for that reason, restore it with `cmu network save http://127.0.0.1:8585 --name local`. `cmu wallet use` warns about a missing `local` each time it falls back to it; see [Active Network](/docs/cli/wallet#active-network).
