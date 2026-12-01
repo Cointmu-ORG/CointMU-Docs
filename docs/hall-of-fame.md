@@ -9,53 +9,54 @@ This page credits the maintainers who build CointMU, the testers who find and re
 | leosycthe              | [github.com/leosycthe](https://github.com/leosycthe)         |
 | naomii / kakonoomoidee | [github.com/kakonoomoidee](https://github.com/kakonoomoidee) |
 
-## Testers and Bug Hunters
+## Reporters {#testers-and-bug-hunters}
 
-A finding is credited here only after its fix has been released, and only with the reporter's consent.
+A report is credited here only after its fix has been released, and a security report also only with the reporter's consent.
 
-| Name       | GitHub                                                 | Finding                                                                                                                                                          | Product     | Fixed in                                                                |
-| ---------- | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- | ----------------------------------------------------------------------- |
-| Latfiansya | [github.com/Latfiansya](https://github.com/Latfiansya) | The in-app updater failed on unsigned macOS builds and could replace a working local arm64 build ([#164](https://github.com/Cointmu-ORG/CointMU-App/issues/164)) | Desktop app | [1.9.4](https://github.com/Cointmu-ORG/CointMU-App/releases/tag/v1.9.4) |
+| Name       | GitHub                                       | Type |
+| ---------- | -------------------------------------------- | ---- |
+| Latfiansya | [@Latfiansya](https://github.com/Latfiansya) | Bug  |
 
 <!--
-Adding an entry to Testers and Bug Hunters:
-1. Credit a finding only after its fix has been released. Never list a finding
+Adding someone to Reporters:
+1. Credit a report only after its fix has been released. Never list a report
    that is still open, or fixed but not yet in a release.
-2. Credit it only with the reporter's consent. Ask first, and use the name and
-   GitHub account they give you. If they want no credit, add no row.
-3. Add one row per finding:
-   - Name: the name the reporter chose.
-   - GitHub: a link to their profile, or "-" if they gave none.
-   - Finding: one short line. No exploit steps or other details that would
-     help attack an unpatched install.
-   - Product: CLI, Desktop app, Browser extension, Muvo or Docs.
-   - Fixed in: the release with the fix, linked to its changelog entry or
-     GitHub release. For the docs site, the date the fix went live.
-4. When you add the first row, remove the "No one listed yet" info box above.
+2. Credit a security report only with the reporter's consent. Ask first. If
+   they want no credit, add no row.
+3. Add one row per person, not per report. Keep the table in alphabetical
+   order by GitHub handle, ignoring case.
+   - Name: their GitHub handle, unless they ask for another name.
+   - GitHub: @handle, linked to their profile.
+   - Type: Bug or Security, nothing else.
+4. Never put exploit details on this page. The finding, product and release
+   belong in the issue, the advisory and the changelog, not here.
+5. When the fix ships, add a "Thanks @handle (#number)" line to the matching
+   changelog entry.
 -->
 
 ## Contributors
 
-A contribution is credited here only after it has been released, and only with the contributor's consent.
+A contribution is credited here once it has been accepted (merged).
 
-| Name          | GitHub                                                       | Contribution                                                                                                                          | Product | Fixed in        |
-| ------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- | ------- | --------------- |
-| Abhishek Deepak | [github.com/abhicodes-007](https://github.com/abhicodes-007) | `cmu deploy` ran deploy scripts in text order, so `10_` ran before `2_` ([#294](https://github.com/Cointmu-ORG/CointMU-CLI/pull/294)) | CLI     | Pending release |
+| Name            | GitHub                                             |
+| --------------- | -------------------------------------------------- |
+| Abhishek Deepak | [@abhicodes-007](https://github.com/abhicodes-007) |
 
 <!--
-Adding an entry to Contributors:
-1. Credit a contribution only after it has been released. Never list a pull
-   request that is still open, or merged but not yet in a release.
-2. Credit it only with the contributor's consent. Ask first, and use the name
-   and GitHub account they give you. If they want no credit, add no row.
-3. Add one row per contribution:
-   - Name: the name the contributor chose.
-   - GitHub: a link to their profile.
-   - Contribution: one short line, linked to the pull request.
-   - Product: CLI, Desktop app, Browser extension, Muvo or Docs.
-   - Fixed in: the release that shipped it, linked to its changelog entry or
-     GitHub release. For the docs site, the date it went live.
+Adding someone to Contributors:
+1. Credit a contribution once its pull request has been merged. Never list a
+   pull request that is still open or was closed without merging.
+2. Add one row per person, not per contribution. Keep the table in
+   alphabetical order by GitHub handle, ignoring case.
+   - Name: their GitHub handle, unless they ask for another name.
+   - GitHub: @handle, linked to their profile.
+3. Never put exploit details on this page. What changed belongs in the pull
+   request and the changelog, not here.
+4. When the change ships, add a "Thanks @handle (#number)" line to the
+   matching changelog entry.
 -->
+
+The details of each report and contribution are published separately: in the issues and pull requests, each repository's Contributors page, the release notes and the changelog pages for the [CLI](/docs/cli/changelog) and the [desktop app](/docs/app/changelog).
 
 ## How to Report
 
