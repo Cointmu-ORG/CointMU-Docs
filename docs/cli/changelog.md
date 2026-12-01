@@ -10,6 +10,9 @@ Updating this page for a new CLI release:
 4. Update the Latest table (version, codename, date).
 5. Add rows to Breaking Changes, Deprecations or Node.js Requirements if the
    release has any.
+6. If the release includes a fix reported or contributed by someone
+   outside the maintainers, add a Thanks line to its entry:
+   Thanks @handle (#number). See /docs/hall-of-fame.
 -->
 
 Every release of the CointMU CLI published to npm as [`cointmu-cli`](https://www.npmjs.com/package/cointmu-cli), newest first. Dates are npm publish dates (UTC).

@@ -21,6 +21,9 @@ Updating this page for a new desktop release (tag vX.Y.Z on Cointmu-ORG/CointMU-
 6. Update the desktop Latest table, add a row to Platforms and Bundled
    Components, and add rows to Breaking Changes and Removals or Building
    from Source if the release has any.
+7. If the release includes a fix reported or contributed by someone
+   outside the maintainers, add a Thanks line to its entry:
+   Thanks @handle (#number). See /docs/hall-of-fame.
 -->
 
 Every release of the CointMU desktop app, and of the browser extension that ships inside it, newest first. Dates are GitHub release dates (UTC); versions with a tag but no release show the tag date.
